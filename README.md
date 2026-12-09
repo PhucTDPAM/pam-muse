@@ -82,9 +82,21 @@ Lưu ý:
 ## 5. Tạo video / ảnh
 
 1. Chọn dự án ở thanh trên cùng. **+ Dự án mới** tạo dự án mẹ, **+ Tập mới** tạo tập bên trong dự án đó. Kết quả lưu ở `output\<Dự án>\<Tập>\`.
-2. Ở trang **Tạo video** hoặc **Tạo ảnh**, mỗi dòng là một prompt. Gắn ảnh nhân vật bằng `@tên` từ **Thư viện dự án**. Nhân vật để ở dự án mẹ thì mọi tập đều dùng được.
+2. Ở trang **Tạo video** hoặc **Tạo ảnh**, mỗi dòng là một prompt. Gắn ảnh nhân vật bằng `@tên` từ **Thư viện dự án**: gõ `@` là hiện danh sách thẻ để chọn (↑ ↓, Enter). Nhân vật để ở dự án mẹ thì mọi tập đều dùng được.
 3. Bấm **Tạo & chạy**. Theo dõi tiến độ ở hàng đợi; bấm từng cảnh để xem, tải về hoặc tạo lại.
 4. Muốn tự chép video hoàn thiện ra thư mục khác: **Lưu video về** ở cột trái.
+
+**Phong cách "Theo tham chiếu"** (luôn có, không xoá được): Muse vẽ theo đúng phong cách của ảnh đính kèm thay vì một phong cách cố định.
+
+### Sửa ảnh có sẵn và khoanh vùng
+
+1. Ở trang **Tạo ảnh**, dưới ô prompt có ô **Nhập ảnh muốn sửa**. Kéo thả hoặc bấm để chọn ảnh.
+2. Cửa sổ khoanh vùng mở ra. Giữ chuột vẽ vòng quanh chỗ cần sửa; mỗi vòng tự đánh số đỏ **1, 2, 3…** (**↶ Bỏ vùng cuối** / **Xoá hết** nếu vẽ sai). Bấm **Xong**.
+3. Viết prompt nhắc tới số vùng, ví dụ: `thay vùng 1 thành đạo cụ @chum_nho`. Bấm **Sửa ảnh**.
+
+App gửi Muse ảnh gốc, bản đã khoanh đỏ và ảnh của thẻ `@`. Muse chỉ sửa trong vùng được nhắc, giữ nguyên phần còn lại; ảnh kết quả không còn nét đỏ.
+
+> Mỗi lần sửa gửi tối đa 4 ảnh, nên một prompt sửa ảnh chỉ dùng được **2 thẻ `@`**. Đặt tên thẻ có nghĩa (`@chum_nho`, không phải `@4`) để Muse không nhầm với con số trong ảnh.
 
 Khi Muse báo **hết lượt** ở một tài khoản, app tự dừng tài khoản đó trong hôm nay và chuyển cảnh sang tài khoản khác. App **không** tự giới hạn số lượt.
 
@@ -100,7 +112,21 @@ Từ **v1.0.1**, Pam Muse tự kiểm tra bản mới trên GitHub mỗi lần m
 
 > Ai đang dùng **v1.0.0** thì tải tay v1.0.1 **một lần**, rồi giải nén đè vào thư mục cũ để giữ `data\`. Từ đó về sau app tự cập nhật.
 
-## 7. Câu hỏi thường gặp
+## 7. Dùng chung qua web cho nhân sự (tuỳ chọn)
+
+Một máy chạy Pam Muse (máy chủ, có tài khoản Muse và NordVPN). Nhân sự chỉ mở trình duyệt, **không cần cài gì** và **không thấy tài khoản Muse**.
+
+1. Trên máy chủ: **Quản trị → Truy cập từ máy khác** → bật → **Áp dụng** (app tự mở lại).
+2. **Quản trị → Thêm người dùng**: đặt họ tên, tên đăng nhập, mật khẩu, vai trò **Nhân sự**.
+3. Gửi nhân sự địa chỉ hiện ở trang Quản trị:
+   - Cùng mạng nội bộ: `http://<IP máy chủ>:8797`
+   - Qua Internet: dùng [Cloudflare Tunnel](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/) với tên miền riêng. Khi `cloudflared` đã cấu hình đường hầm tới `http://localhost:8797` (file `%USERPROFILE%\.cloudflared\config.yml`), Pam Muse tự bật đường hầm mỗi lần mở và hiện link online ở trang Quản trị.
+
+Nhân sự chỉ thấy dự án, hàng đợi và video **của chính họ**. Quản trị xem được nhật ký hoạt động từng người, đặt lại mật khẩu, khoá hoặc xoá tài khoản.
+
+> Máy chủ phải **bật và đang mở Pam Muse** thì nhân sự mới vào được. Người mở app ngay trên máy chủ luôn là quản trị, không cần đăng nhập.
+
+## 8. Câu hỏi thường gặp
 
 | Hiện tượng | Cách xử lý |
 |---|---|
@@ -109,6 +135,7 @@ Từ **v1.0.1**, Pam Muse tự kiểm tra bản mới trên GitHub mỗi lần m
 | Thử video báo **Chặn khu vực** | Bật NordVPN theo bước 4, chọn quốc gia khác (ví dụ Canada) |
 | Thử video báo **Hết lượt** | Hạn mức video trong ngày của Muse đã hết. Đợi hôm sau hoặc dùng tài khoản khác |
 | Muse hỏi lại / đề xuất mà không tạo | Thêm một tài khoản vai trò **★ Sếp** để trả lời hộ |
+| Hàng đợi nhiều video làm app chậm, bấm nút lâu mới chạy | Đã sửa ở **v1.0.2**. Hãy cập nhật |
 | Mở app báo cổng 8797 bị chiếm | Pam Muse đang chạy sẵn. Đóng hẳn bản cũ rồi mở lại |
 
 ---
