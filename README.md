@@ -88,7 +88,19 @@ Lưu ý:
 
 Khi Muse báo **hết lượt** ở một tài khoản, app tự dừng tài khoản đó trong hôm nay và chuyển cảnh sang tài khoản khác. App **không** tự giới hạn số lượt.
 
-## 6. Câu hỏi thường gặp
+## 6. Tự cập nhật
+
+Từ **v1.0.1**, Pam Muse tự kiểm tra bản mới trên GitHub mỗi lần mở app và mỗi 6 giờ.
+
+- Khi có bản mới, app hiện hộp thông báo và nút xanh **⬆ Bản mới vX.Y.Z** trên thanh trên cùng.
+- Bấm **Cập nhật ngay**: app tải bản mới, tự đóng, thay file rồi tự mở lại (khoảng 1 phút).
+- **Tài khoản, cookie, cài đặt (`data\`) và video đã tạo (`output\`) được giữ nguyên.**
+- App không cho cập nhật khi đang chạy hàng đợi. Hãy dừng hoặc chờ chạy xong.
+- Kiểm tra thủ công: **Cài đặt → Phiên bản → Kiểm tra cập nhật**.
+
+> Ai đang dùng **v1.0.0** thì tải tay v1.0.1 **một lần**, rồi giải nén đè vào thư mục cũ để giữ `data\`. Từ đó về sau app tự cập nhật.
+
+## 7. Câu hỏi thường gặp
 
 | Hiện tượng | Cách xử lý |
 |---|---|
