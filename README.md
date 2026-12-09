@@ -1,0 +1,104 @@
+# Pam Muse
+
+Pam Muse là ứng dụng Windows của **PAM Media**. App điều khiển nhiều tài khoản **Muse AI** (muse.ai) cùng lúc để tạo **video và ảnh hàng loạt**. Bạn dán danh sách prompt, app chia cảnh cho các tài khoản đang rảnh và chạy song song, rồi lưu kết quả về máy.
+
+> App **không kèm sẵn tài khoản Muse nào**. Mỗi người tự thêm tài khoản Muse của mình (cách làm ở bước 3).
+
+---
+
+## 1. Tải và cài đặt
+
+1. Vào [**Releases**](../../releases/latest) và tải file **`Pam-Muse-vX.Y.Z.zip`**.
+2. Giải nén vào một thư mục cố định, ví dụ `D:\Pam Muse`. Không chạy thẳng trong file zip.
+3. Mở **`Pam Muse.exe`**. Nếu Windows SmartScreen chặn, bấm **More info → Run anyway**.
+4. Giao diện mở thành một cửa sổ riêng. Đóng cửa sổ lúc không có việc đang chạy thì app tự thoát.
+
+Yêu cầu:
+- Windows 10 hoặc 11, 64-bit.
+- Nên có từ 8 GB RAM trở lên. Mỗi tài khoản chạy song song dùng một trình duyệt ẩn, tốn khoảng 0,5–1 GB RAM.
+- Không cần cài Python.
+
+Thư mục app sau khi chạy:
+
+```
+Pam Muse\
+  Pam Muse.exe
+  _app\      ← thư viện của app, đừng xoá
+  web\       ← giao diện
+  data\      ← tự tạo: tài khoản, cookie, cài đặt (KHÔNG chia sẻ thư mục này cho người khác)
+  output\    ← tự tạo: video và ảnh đã tạo, chia theo dự án / tập
+```
+
+## 2. Tải trình duyệt Chromium riêng (khuyên dùng)
+
+Vào **Tài khoản → Trình duyệt chạy Muse**. Ở ô **Chromium riêng**, bấm **Tải về** (khoảng 170 MB, chỉ cần tải một lần), rồi **chọn Chromium riêng làm mặc định**.
+
+Lý do: Chromium riêng tách biệt với Chrome bạn dùng hằng ngày, và có thể cho **riêng nó** đi qua NordVPN (xem bước 4) mà không ảnh hưởng mạng của cả máy.
+
+## 3. Thêm tài khoản Muse của bạn
+
+Vào **Tài khoản → Thêm tài khoản**, rồi chọn một trong hai cách:
+
+**Cách A, đăng nhập thủ công (dễ nhất):**
+1. Đặt tên cho tài khoản, ví dụ "Muse 1", và để trống ô cookie. Bấm Lưu.
+2. Ở dòng tài khoản đó, bấm **⋮ → Đăng nhập thủ công (hồ sơ sạch)**.
+3. Một cửa sổ trình duyệt mở ra. Đăng nhập Muse / Meta như bình thường, nhập mã xác minh nếu Meta yêu cầu.
+4. Thấy giao diện chat Muse rồi thì **đóng cửa sổ đó**. App tự lưu phiên đăng nhập.
+
+**Cách B, dán cookie:**
+1. Trên Chrome, mở muse.ai khi đã đăng nhập, rồi dùng tiện ích **Cookie-Editor** để xuất cookie dạng JSON.
+2. Dán vào ô **Cookie** khi thêm tài khoản. Định dạng cookies.txt hoặc chuỗi `a=1; b=2` cũng dùng được.
+
+Sau khi thêm, bấm **Kiểm tra**. App đo IP và xác nhận đã đăng nhập. Muốn biết tài khoản nào còn tạo được video, bấm **Thử tạo video** ở đầu trang Tài khoản; kết quả hiện ở cột **Thử video**.
+
+**Vai trò tài khoản** (cột Vai trò):
+- **Ảnh + video**, **Chỉ tạo ảnh**, **Chỉ tạo video**: loại việc tài khoản đó nhận khi chạy hàng đợi.
+- **★ Sếp**: không nhận cảnh. Khi Muse ở tài khoản khác hỏi lại hoặc đề xuất phương án, Sếp đọc câu hỏi và trả lời hộ để cảnh chạy tiếp.
+
+> Mật khẩu Muse / Meta **không** được app lưu. App chỉ giữ cookie và hồ sơ trình duyệt trong `data\` trên máy bạn.
+
+## 4. Cài NordVPN chỉ cho Pam Muse (Split Tunneling)
+
+Tính năng tạo video của Muse có thể bị chặn ở một số khu vực. Cách ổn định nhất là cho **riêng trình duyệt của Pam Muse** đi qua NordVPN, còn máy và Chrome hằng ngày vẫn dùng mạng bình thường.
+
+1. Cài **NordVPN** cho Windows và đăng nhập tài khoản NordVPN của bạn.
+2. Mở NordVPN, vào **Settings → Split tunneling** và bật **On**.
+3. Ở **Type**, chọn **Use VPN for selected apps**. Đừng chọn "Don't use VPN for selected apps", vì chế độ đó cho cả máy đi VPN.
+4. Bấm **Add apps → Browse** và chọn file Chromium của Pam Muse:
+   ```
+   C:\Users\<tên-bạn>\AppData\Local\ms-playwright\chromium-XXXX\chrome-win64\chrome.exe
+   ```
+   `XXXX` là số phiên bản, ví dụ `chromium-1255`. Trong danh sách, app này hiện tên **"Google Chrome for Testing"**.
+5. Quay lại màn hình chính của NordVPN và **kết nối** tới quốc gia muốn dùng. Ví dụ **Canada** đang tạo video ổn định.
+6. Trong Pam Muse, vào **Tài khoản**, chọn trình duyệt **Chromium riêng** cho các tài khoản rồi bấm **Kiểm tra IP**. Cột Mạng / IP phải hiện IP và quốc gia của server Nord, ví dụ `CA`.
+
+Kiểm tra lại cho chắc: mở Chrome thường và vào một trang xem IP. IP phải vẫn là IP thật của bạn, nghĩa là chỉ Pam Muse đi qua VPN.
+
+Lưu ý:
+- NordVPN phải **đang kết nối** thì Pam Muse mới đi qua VPN. Nord ngắt thì Chromium dùng mạng thường.
+- Nếu Chrome hằng ngày hỏi quyền "truy cập thiết bị trong mạng cục bộ", chọn **Block**. Câu hỏi này không liên quan tới Pam Muse.
+- Không cần proxy nếu đã dùng NordVPN. Ô proxy trong app dành cho người có proxy riêng (`host:port:user:pass`). Proxy datacenter giá rẻ thường bị Muse chặn.
+
+## 5. Tạo video / ảnh
+
+1. Chọn dự án ở thanh trên cùng. **+ Dự án mới** tạo dự án mẹ, **+ Tập mới** tạo tập bên trong dự án đó. Kết quả lưu ở `output\<Dự án>\<Tập>\`.
+2. Ở trang **Tạo video** hoặc **Tạo ảnh**, mỗi dòng là một prompt. Gắn ảnh nhân vật bằng `@tên` từ **Thư viện dự án**. Nhân vật để ở dự án mẹ thì mọi tập đều dùng được.
+3. Bấm **Tạo & chạy**. Theo dõi tiến độ ở hàng đợi; bấm từng cảnh để xem, tải về hoặc tạo lại.
+4. Muốn tự chép video hoàn thiện ra thư mục khác: **Lưu video về** ở cột trái.
+
+Khi Muse báo **hết lượt** ở một tài khoản, app tự dừng tài khoản đó trong hôm nay và chuyển cảnh sang tài khoản khác. App **không** tự giới hạn số lượt.
+
+## 6. Câu hỏi thường gặp
+
+| Hiện tượng | Cách xử lý |
+|---|---|
+| Tài khoản báo **Chưa đăng nhập** | ⋮ → **Đăng nhập thủ công (hồ sơ sạch)** |
+| Trạng thái "dùng chung phiên với Chrome" | ⋮ → **Tạo lại phiên riêng**, để logout trên Chrome không làm app mất đăng nhập |
+| Thử video báo **Chặn khu vực** | Bật NordVPN theo bước 4, chọn quốc gia khác (ví dụ Canada) |
+| Thử video báo **Hết lượt** | Hạn mức video trong ngày của Muse đã hết. Đợi hôm sau hoặc dùng tài khoản khác |
+| Muse hỏi lại / đề xuất mà không tạo | Thêm một tài khoản vai trò **★ Sếp** để trả lời hộ |
+| Mở app báo cổng 8797 bị chiếm | Pam Muse đang chạy sẵn. Đóng hẳn bản cũ rồi mở lại |
+
+---
+
+© PAM Media. Phát hành dạng bản chạy sẵn (exe) cho nhân sự và cộng tác viên. Mỗi người tự chịu trách nhiệm về tài khoản Muse của mình và tuân thủ điều khoản sử dụng của Muse / Meta.
